@@ -1,0 +1,97 @@
+
+window.Cliengo = {}; //all Cliengo configs, functions and params goes into this object
+
+window.Cliengo.chatConfig = {
+  "companyId" : "6671c5a84bb0a1289f99ee76",
+  "websiteId" : "6671c5aa4bb0a1289f99ee79",
+  "whiteLabelId" : "55df4ed3e4b0337744bcd65a",
+  "whiteLabelName" : "",
+  "googleAdWordsConversionId" : "",
+  "googleAnalyticsId" : "",
+  "chatbotName" : "Tubos y Barras",
+
+    "phone" : "",
+  "title": "tubosybarrashuecas.com",
+  "businessHoursConfiguration" : {"enabled_channels":{"WHATSAPP_WIDGET":false,"WEB_CHAT":false,"WHATSAPP_CHAT":false,"WHATSAPP":false,"CHATBOT":false},"business_hours":[{"start":28800,"end":64800},{"start":115200,"end":151200},{"start":201600,"end":237600},{"start":288000,"end":324000},{"start":374400,"end":410400},{"start":460800,"end":496800}],"initial_message":"Hola, en este momento nuestros agentes no se encuentran conectados, puedes dejarnos tus datos y te contactarán en la mayor brevedad.","time_zone":"-6:00"},
+  "conversionPixels" : "",
+  "customFeedbackImageUrl" : "",
+  "widgetIcon" : "TWO_CHATS",
+   "widgetStyle" : "BAR",
+  "chatWindowColor" : "#5ba0d0",
+  "cliengoMeetings" : "false",
+  "chatWindowTitle" : "Chat de Contacto",
+  "chatWindowInputPlaceholder" : "Escribe un mensaje...",
+  "chatInitialMessage" : "<p class=\"editor-paragraph\"><span>¡Hola! 👋 Estoy aquí para ayudarte en lo que necesites.<\/span><\/p>",
+  "chatIsWritingMessage" : " está escribiendo...",
+  "chatSaluteTimeInSeconds" : 3,
+  "avatarImgUrl": "https://res.cloudinary.com/hbrrdozyj/image/upload/w_35,f_auto,q_auto/v1718816558/cliengo_chatbot_avatar/littrkxvuezgiwsmrvoe.png",
+  "labs":{
+      },
+  "companyLabs": "emptystate_leads,new_triggers_view,new_channel_wsplite,convex,gads_configuration_2023",
+  "planType": "CLIENGO_STARTER_CONVER_ANNUAL",
+  "vertical": "INDUSTRIAL",
+    "formHooksEnabled" : false,
+  "automaticRemarketingEnabled" : true,
+  "chatEnabled" : true,
+        "poweredBy":{
+          "text": "Usamos Cliengo ",
+          "link": "https://www.cliengo.com/?utm_source=usamos_cliengo&utm_medium=chat",
+          "img":  "https://res.cloudinary.com/hbrrdozyj/image/upload/v1603736815/Usamos-Cliengo_knac91.png"
+      },
+    "customPoweredByUtms": "",
+  "softDisable": false,
+  "hasConvertedLead" : false,   "CDN_URL_DOMAIN" : "//d47r8x2gwo1do.cloudfront.net",
+        "WS_CHATBOT_URL" : "wss://chatbot.cliengo.com",
+      "sessionPath" : "/s/6671c5a84bb0a1289f99ee76/6671c5aa4bb0a1289f99ee79",
+  "cacheVersion" : "1438-07062065",
+  "debug" : false,
+  "whatsAppActive": false,
+  "lang" : "es",
+  "widgetVersion" : "2.0",
+  "type": "",
+  "redirectToWPLite": false
+}
+
+
+var host = 'https://lw.cliengo.com';
+
+var mainClgoScriptId = 'mainclgo';
+var mainWspScriptId = 'mainWsp';
+var mainclgoScriptExists = document.querySelector('script[id="' + mainClgoScriptId + '"]');
+
+loadMain();
+
+function loadMain() {
+  if(mainclgoScriptExists) {
+    console.warn('Cuidado! ya existe un script con id "' + mainClgoScriptId + '", ' +
+      'probablemente el script del chat este duplicado en ese sitio!');
+    return;
+  }
+
+  var s = document.createElement('script');
+  s.type = 'text/javascript';
+  s.id = mainClgoScriptId;
+  s.src = host + '/mainclgo.bundle.js';
+  s.setAttribute('data-company-id', '6671c5a84bb0a1289f99ee76');
+  s.setAttribute('data-source-id', '6671c5aa4bb0a1289f99ee79');
+  s.setAttribute('data-host', host);
+  s.async = true;
+  document.body.appendChild(s);
+  console.debug('clgo loaded');
+
+  loadWhatsAppWidget();
+}
+
+function onCommonsLoad() {
+  console.log(commonsClgoScriptId + ' script loaded successfuly.');
+  loadMain();
+}
+
+// WhatsApp functions
+function setwhatsappConfig() {
+  }
+
+function loadWhatsAppWidget() {
+  }
+
+
